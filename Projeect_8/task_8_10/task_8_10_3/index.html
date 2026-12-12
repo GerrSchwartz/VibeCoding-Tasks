@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Главная страница примера с внешним CSS">
+    <title>Главная — пример внешнего CSS</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <h1>Главная страница</h1>
+
+    <p>
+        Это <span class="highlight">главная страница</span> примера с внешним CSS-файлом.
+        Все стили вынесены в отдельный файл <code>styles.css</code> — и подключены через
+        тег <code>&lt;link&gt;</code> в <code>&lt;head&gt;</code>. HTML остаётся чистым,
+        без единого атрибута <code>style</code>.
+    </p>
+
+    <p>
+        Оформление одинаково на всех страницах сайта, потому что каждая из них ссылается
+        на один и тот же CSS. Перейдите на <a href="about.html">страницу «О проекте»</a>,
+        чтобы убедиться: шрифт, фон, цвет текста и стиль ссылок ничуть не изменились.
+    </p>
+
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Пример страницы с внутренними стилями через теговые селекторы">
+    <title>Внутренние стили</title>
+
+    <style>
+        /* ---------- body ---------- */
+        body {
+            margin: 0;
+            padding: 30px;
+            background: #f5f6fa;
+            font-family: Arial, sans-serif;
+        }
+
+        /* ---------- h1 ---------- */
+        h1 {
+            color: #ffffff;
+            background: #4b6bfb;
+            font-size: 28px;
+            padding: 16px 20px;
+            margin: 0 0 20px;
+            text-align: center;
+            border-radius: 8px;
+        }
+
+        /* ---------- p (один селектор — все абзацы) ---------- */
+        p {
+            color: #1f2430;
+            background: #ffffff;
+            font-size: 16px;
+            padding: 14px 18px;
+            margin: 0 0 16px;
+            border-left: 5px solid #4b6bfb;
+            border-radius: 6px;
+        }
+
+        /* ---------- ul ---------- */
+        ul {
+            background: #ffffff;
+            padding: 18px 24px 18px 40px;
+            margin: 0 0 20px;
+            border: 2px solid #4b6bfb;
+            border-radius: 8px;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        /* ---------- li ---------- */
+        li {
+            color: #1f2430;
+            padding: 4px 0;
+            margin: 0 0 6px;
+        }
+
+        /* ---------- a (обычное состояние ссылки) ---------- */
+        a {
+            color: #4b6bfb;
+            text-decoration: none;
+            border-bottom: 1px dashed currentColor;
+        }
+
+        /* ---------- a:hover (недоступно для inline!) ---------- */
+        a:hover {
+            color: red;
+            border-bottom-color: red;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Оформление через внутренние стили</h1>
+
+    <p>
+        Теперь все стили собраны в одном теге <code>&lt;style&gt;</code> внутри <code>&lt;head&gt;</code>.
+        HTML стал заметно чище: в нём больше нет длинных атрибутов <code>style</code>,
+        а за оформление отвечают селекторы по имени тега.
+    </p>
+
+    <p>
+        Побочный эффект теговых селекторов: один и тот же вид получают <strong>все</strong> абзацы.
+        В Задании 1 каждый <code>&lt;p&gt;</code> был оформлен по-своему — а сейчас они
+        стали одинаковыми. Это плата за простоту: <code>p { … }</code> не различает абзацы.
+    </p>
+
+    <p>
+        А вот с hover-эффектами так уже можно работать: правило
+        <code>a:hover { color: red; }</code> не получится записать в атрибуте
+        <code>style</code>, зато оно отлично живёт в таблице стилей.
+        Наведите мышь на ссылку — <a href="#hover-demo">проверить hover-эффект</a> —
+        и её цвет сменится с синего на красный.
+    </p>
+
+    <ul>
+        <li>Стили перенесены из inline-атрибутов в тег <code>&lt;style&gt;</code>.</li>
+        <li>Каждое правило — через селектор по имени тега (<code>h1</code>, <code>p</code>, <code>ul</code>…).</li>
+        <li>Добавлено новое правило <code>a:hover</code> — цвет ссылки меняется при наведении.</li>
+    </ul>
+
+</body>
+</html>
