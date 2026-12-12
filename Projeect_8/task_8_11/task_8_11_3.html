@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Карточка товара с набором изученных CSS-приёмов">
+    <title>Карточка товара</title>
+
+    <style>
+        /* ===== 1) Селектор по тегу: body ===== */
+        body {
+            font-family: Arial, "Segoe UI", Helvetica, sans-serif;  /* несколько шрифтов */
+            line-height: 1.5;                                       /* число без единицы */
+            background: #f0f2f5;                                    /* HEX-цвет */
+            color: #1f2430;                                         /* основной цвет текста */
+            margin: 0;
+            padding: 40px 20px;
+        }
+
+        /*
+           ===== 2) Селектор по классу: .card =====
+           Задаёт «скелет» карточки: рамку, отступы, скругление.
+           padding: 20px 24px 24px 24px — шорткат с 4 значениями:
+           сверху 20, справа 24, снизу 24, слева 24.
+        */
+        .card {
+            max-width: 360px;
+            margin: 0 auto;
+            background: #ffffff;
+            border: 1px solid #d0d7e2;                              /* шорткат border */
+            padding: 20px 24px 24px 24px;                           /* шорткат padding: 4 значения */
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(31, 36, 48, 0.08);          /* мягкая тень */
+        }
+
+        /*
+           ===== 3) Несколько селекторов через запятую =====
+           Одинаковый шрифт и цвет для всех заголовков h1–h3.
+        */
+        h1, h2, h3 {
+            font-family: Georgia, "Times New Roman", serif;         /* другой набор шрифтов */
+            color: #2c3aa0;                                         /* HEX */
+            margin: 0 0 12px;
+            line-height: 1.25;
+        }
+
+        /* ===== 4) Два класса на одном элементе: .card.product ===== */
+        .card.product {
+            border-left: 6px solid #e53935;                         /* акцентная полоса товара */
+            padding-left: 30px;                                     /* компенсируем толщину полосы */
+        }
+
+        /* Описание товара — приглушённый цвет */
+        .card .description {
+            color: #5b6472;
+            margin: 0 0 12px;
+        }
+
+        /* Цена — крупная и заметная */
+        .card .price {
+            color: #1b5e20;                                         /* тёмно-зелёный HEX */
+            font-size: 22px;
+            font-weight: 700;
+            margin: 0 0 16px;
+        }
+
+        /* ===== Кнопка: базовый класс .btn ===== */
+        .btn {
+            font-family: inherit;                                   /* наследуем от body */
+            font-size: 15px;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        /* ===== Два класса на одном элементе: .btn.btn-primary ===== */
+        .btn.btn-primary {
+            background: #4b6bfb;                                    /* HEX */
+            color: #ffffff;
+            border: 1px solid #3a56d8;                              /* шорткат border */
+        }
+
+        .btn.btn-primary:hover {
+            background: #3a56d8;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card product">
+        <h2>Беспроводные наушники «Aurora»</h2>
+        <p class="description">
+            Лёгкие накладные наушники с активным шумоподавлением, до 30 часов
+            работы от одного заряда и быстрой зарядкой через USB-C.
+        </p>
+        <p class="price">1500 ₽</p>
+        <button class="btn btn-primary">Купить</button>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Анатомия CSS-правила: селектор, свойства, значения, комментарии">
+    <title>Анатомия CSS-правила</title>
+
+    <style>
+        /* Однострочный комментарий: правило для всей страницы */
+        body {
+            font-family: Arial, "Segoe UI", sans-serif;
+            font-size: 16px;
+            line-height: 1.65;
+            background: #f5f6fa;
+            color: #1f2430;
+            margin: 0;
+            padding: 30px;
+        }
+
+        /*
+           Многострочный комментарий.
+           Разбираем анатомию правила h1:
+           - h1        — селектор (по имени тега);
+           - color     — свойство;
+           - #ffffff   — значение;
+           - color: #ffffff;  — объявление целиком.
+           Правило — это селектор + блок объявлений в { }.
+        */
+        h1 {
+            color: #ffffff;
+            background: #4b6bfb;
+            font-size: 28px;          /* размер шрифта заголовка */
+            padding: 16px 20px;
+            text-align: center;
+            border-radius: 8px;
+            margin: 0 0 20px;
+        }
+
+        h2 {
+            color: #2c3aa0;
+            font-size: 22px;
+            border-bottom: 2px solid #4b6bfb;
+            padding-bottom: 6px;
+            margin: 24px 0 12px;
+        }
+
+        p {
+            color: #1f2430;
+            font-size: 16px;
+            line-height: 1.7;
+            background: #ffffff;
+            padding: 12px 16px;
+            margin: 0 0 14px;
+            border-radius: 6px;        /* скругление углов абзаца */
+        }
+
+        a {
+            color: #4b6bfb;
+            text-decoration: none;
+            font-weight: 600;
+            border-bottom: 1px dashed currentColor;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Анатомия CSS-правила</h1>
+
+    <h2>Из чего состоит правило</h2>
+
+    <p>
+        CSS-правило начинается с <strong>селектора</strong> — он говорит браузеру, к каким
+        элементам применить стили. Дальше идёт блок в фигурных скобках, внутри которого
+        перечислены <strong>объявления</strong>. Каждое объявление — это пара
+        «свойство: значение», завершённая точкой с запятой.
+    </p>
+
+    <p>
+        Например, в правиле <code>h1 { color: #ffffff; font-size: 28px; }</code>
+        селектор — <code>h1</code>, а объявлений два: <code>color: #ffffff;</code>
+        и <code>font-size: 28px;</code>. Свойства здесь — <code>color</code> и
+        <code>font-size</code>, значения — <code>#ffffff</code> и <code>28px</code>.
+    </p>
+
+    <h2>Комментарии в CSS</h2>
+
+    <p>
+        Комментарии помогают документировать код и не влияют на отображение страницы.
+        В этом файле их три вида: однострочный перед правилом <code>body</code>,
+        многострочный перед <code>h1</code> и комментарий в конце строки внутри
+        правила <code>h1</code> и <code>p</code>. Подробнее о синтаксисе —
+        в <a href="https://developer.mozilla.org/ru/docs/Web/CSS/Syntax">документации MDN по синтаксису CSS</a>.
+    </p>
+
+</body>
+</html>
