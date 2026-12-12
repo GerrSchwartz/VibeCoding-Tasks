@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Практика с псевдоклассами, селекторами по атрибуту и :not()">
+    <title>Псевдоклассы CSS</title>
+
+    <style>
+        /* ===== Базовые стили ===== */
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 30px 20px;
+            font-family: Arial, "Segoe UI", sans-serif;
+            line-height: 1.55;
+            background: #f5f6fa;
+            color: #1f2430;
+        }
+
+        h1, h2 {
+            font-family: Georgia, "Times New Roman", serif;
+            color: #2c3aa0;
+            margin: 0 0 12px;
+        }
+        h2 { font-size: 20px; margin-top: 32px; }
+
+        section {
+            max-width: 720px;
+            margin: 0 auto 8px;
+            background: #ffffff;
+            border: 1px solid #e3e6ee;
+            border-radius: 10px;
+            padding: 16px 20px;
+        }
+
+        /* ===== 1) li:first-child — первый пункт списка ===== */
+        li:first-child {
+            font-weight: 700;
+            color: #1b5e20;
+        }
+
+        /* ===== 2) li:last-child — последний пункт ===== */
+        li:last-child {
+            font-style: italic;
+            color: #7a4b00;
+        }
+
+        /* ===== 3) :not(...) — разделители у всех, кроме первого ===== */
+        li:not(:first-child) {
+            border-top: 1px solid #ddd;
+        }
+
+        /* ===== Бонус) li:nth-child(3n) — каждый третий пункт ===== */
+        li:nth-child(3n) {
+            background: #fff3a6;
+        }
+
+        /* Список: убираем стандартные отступы, чтобы линии смотрелись аккуратно */
+        ol {
+            margin: 0;
+            padding-left: 24px;
+        }
+        li { padding: 6px 4px; }
+
+        /* ===== Таблица ===== */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 15px;
+        }
+        th, td {
+            padding: 8px 10px;
+            text-align: left;
+            border-bottom: 1px solid #e3e6ee;
+        }
+        th {
+            background: #4b6bfb;
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        /* ===== 4) tr:nth-child(even) — заштрихованные чётные строки ===== */
+        tr:nth-child(even) {
+            background: #eef1ff;
+        }
+
+        /* ===== Ссылки ===== */
+        a {
+            color: #4b6bfb;
+            text-decoration: none;
+            border-bottom: 1px dashed currentColor;
+            font-weight: 600;
+        }
+
+        /* ===== 5) a:hover — реакция на наведение ===== */
+        a:hover {
+            color: #e53935;
+            border-bottom-color: #e53935;
+        }
+
+        /* ===== Селектор по атрибуту: a[href$=".pdf"] — PDF-ссылки ===== */
+        a[href$=".pdf"] {
+            color: #c62828;
+            border-bottom: 2px solid #c62828;
+        }
+        a[href$=".pdf"]::before {
+            content: "📄 ";
+        }
+
+        /* Бонус: внешние ссылки — с пометкой */
+        a[href^="https://"]::after {
+            content: " ↗";
+            font-size: .85em;
+        }
+
+        /* ===== Форма ===== */
+        form {
+            display: grid;
+            gap: 12px;
+            max-width: 420px;
+        }
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: #5b6472;
+        }
+        input {
+            width: 100%;
+            padding: 10px 12px;
+            font: inherit;
+            border: 1px solid #c9ced8;
+            border-radius: 8px;
+            background: #ffffff;
+            transition: border-color .15s, box-shadow .15s;
+        }
+
+        /* ===== 6) input:required — обязательные поля ===== */
+        input:required {
+            border-left: 4px solid #e53935;
+            background: #fef6f6;
+        }
+
+        /* ===== 7) input:focus — подсветка при фокусе ===== */
+        input:focus {
+            outline: none;                                  /* убираем стандартную рамку */
+            border-color: #4b6bfb;
+            box-shadow: 0 0 0 3px rgba(75, 107, 251, 0.25); /* …но заменяем её заметным «кольцом» */
+            background: #ffffff;
+        }
+
+        button {
+            padding: 10px 20px;
+            font: inherit;
+            font-weight: 600;
+            color: #ffffff;
+            background: #4b6bfb;
+            border: 1px solid #3a56d8;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        button:hover { background: #3a56d8; }
+        button:active { transform: translateY(1px); }
+    </style>
+</head>
+<body>
+
+    <section>
+        <h1>Практика с псевдоклассами</h1>
+        <p>Ниже — список, таблица, ссылки и форма, оформленные через псевдоклассы.</p>
+    </section>
+
+    <!-- ================= СПИСОК ================= -->
+    <section>
+        <h2>План курса (7 шагов)</h2>
+        <ol>
+            <li>Установить редактор кода и настроить рабочую папку.</li>
+            <li>Освоить базовую структуру HTML-документа.</li>
+            <li>Разобраться с семантическими тегами.</li>
+            <li>Научиться подключать CSS тремя способами.</li>
+            <li>Понять каскад, специфичность и наследование.</li>
+            <li>Потренироваться с псевдоклассами и псевдоэлементами.</li>
+            <li>Собрать первый адаптивный лендинг.</li>
+        </ol>
+    </section>
+
+    <!-- ================= ТАБЛИЦА ================= -->
+    <section>
+        <h2>Учебный план</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Тема</th>
+                    <th>Часы</th>
+                    <th>Статус</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>HTML: структура</td><td>6</td><td>Готово</td></tr>
+                <tr><td>CSS: селекторы</td><td>8</td><td>Готово</td></tr>
+                <tr><td>CSS: каскад</td><td>4</td><td>В работе</td></tr>
+                <tr><td>Псевдоклассы</td><td>5</td><td>В работе</td></tr>
+                <tr><td>Адаптивная вёрстка</td><td>10</td><td>Запланировано</td></tr>
+                <tr><td>Итоговый проект</td><td>12</td><td>Запланировано</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- ================= ССЫЛКИ ================= -->
+    <section>
+        <h2>Ссылки</h2>
+        <ul>
+            <li><a href="about.html">О курсе (внутренняя страница)</a></li>
+            <li><a href="https://stepik.org" target="_blank" rel="noopener noreferrer">Курсы на Stepik (внешняя ссылка)</a></li>
+            <li><a href="document.pdf" download>Скачать программу курса (PDF)</a></li>
+        </ul>
+    </section>
+
+    <!-- ================= ФОРМА ================= -->
+    <section>
+        <h2>Запись на курс</h2>
+        <form action="#" method="post">
+            <div>
+                <label for="name">Ваше имя</label>
+                <input type="text" id="name" name="name" placeholder="Анна Иванова">
+            </div>
+
+            <div>
+                <label for="email">E-mail (обязательно)</label>
+                <input type="email" id="email" name="email" required placeholder="you@example.com">
+            </div>
+
+            <div>
+                <button type="submit">Записаться</button>
+            </div>
+        </form>
+    </section>
+
+</body>
+</html>
