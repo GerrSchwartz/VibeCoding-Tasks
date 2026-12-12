@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Одностраничник с якорной навигацией по разделам">
+    <title>Одностраничник с якорями</title>
+
+    <style>
+        /* --- Общие стили --- */
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }   /* плавная прокрутка при клике по якорю */
+        body {
+            margin: 0;
+            font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.65;
+            color: #1f2430;
+            background: #fafafa;
+        }
+
+        /* --- Навигация сверху --- */
+        nav {
+            position: sticky;          /* меню «прилипает» к верху при прокрутке */
+            top: 0;
+            background: #ffffff;
+            border-bottom: 1px solid #e3e6ee;
+            padding: .75rem 1.25rem;
+            z-index: 10;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 1.5rem;
+            margin: 0;
+            padding: 0;
+            flex-wrap: wrap;
+        }
+        nav a {
+            color: #4b6bfb;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        nav a:hover { text-decoration: underline; }
+
+        /* --- 3 CSS-правила по id --- */
+        #about {
+            background: #e0eaff;
+            padding: 20px;
+        }
+
+        #projects {
+            background: #e6f7e6;   /* светло-зелёный */
+            padding: 20px;
+        }
+
+        #contacts {
+            background: #fde8e8;   /* светло-розовый */
+            padding: 20px;
+        }
+
+        /* Секции: ограниченная ширина + высота почти на весь экран,
+           чтобы прокрутка и якоря были наглядными */
+        section {
+            max-width: 800px;
+            margin: 24px auto;
+            border-radius: 12px;
+            min-height: 90vh;      /* ← интегрирован Вариант 1 */
+        }
+
+        h2 { margin-top: 0; }
+    </style>
+</head>
+<body>
+
+    <!-- ============== NAV ============== -->
+    <nav aria-label="Навигация по разделам страницы">
+        <ul>
+            <li><a href="#about">Обо мне</a></li>
+            <li><a href="#projects">Проекты</a></li>
+            <li><a href="#contacts">Контакты</a></li>
+        </ul>
+    </nav>
+
+    <!-- ============== СЕКЦИИ ============== -->
+    <section id="about" aria-labelledby="about-title">
+        <h2 id="about-title">Обо мне</h2>
+        <p>Я начинающий веб-разработчик и учусь создавать удобные и понятные сайты. Мне нравится превращать идеи в работающие страницы — от первой строчки HTML до финальной вёрстки. Сейчас я осваиваю семантическую разметку, адаптивные сетки и базовый JavaScript.</p>
+    </section>
+
+    <section id="projects" aria-labelledby="projects-title">
+        <h2 id="projects-title">Проекты</h2>
+        <p>В моём портфолио уже есть несколько учебных работ: одностраничная визитка, фотогалерея с «ленивой» загрузкой изображений и небольшой калькулятор на JavaScript. Каждый проект помог закрепить конкретную тему — от семантики до работы с событиями. Постепенно добавляю новые работы и улучшаю старые.</p>
+    </section>
+
+    <section id="contacts" aria-labelledby="contacts-title">
+        <h2 id="contacts-title">Контакты</h2>
+        <p>Со мной можно связаться по почте или в Telegram — я открыт к учебным проектам, стажировкам и просто к обмену опытом. Отвечаю в течение дня и всегда рад обратной связи по коду и вёрстке.</p>
+    </section>
+
+</body>
+</html>

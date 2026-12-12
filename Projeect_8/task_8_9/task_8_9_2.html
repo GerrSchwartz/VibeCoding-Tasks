@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Шесть карточек задач с приоритетами и выделенной карточкой">
+    <title>Карточки задач с приоритетами</title>
+
+    <style>
+        /* ---------- Общие стили страницы ---------- */
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            padding: 2rem 1.25rem;
+            font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2430;
+            background: #f5f6fa;
+        }
+        h1 {
+            max-width: 960px;
+            margin: 0 auto 1.5rem;
+            font-size: 1.6rem;
+        }
+
+        /* Сетка для карточек: 3 колонки на широком экране, 1 на мобильном */
+        .cards {
+            max-width: 960px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.25rem;
+        }
+
+        /* =========================================================
+           1) .card — общий стиль: рамка + отступы + скругление
+           ========================================================= */
+        .card {
+            background: #ffffff;
+            border: 1px solid #e3e6ee;
+            border-radius: 12px;
+            padding: 1.25rem 1.25rem 1.25rem 1.5rem;
+            border-left: 6px solid #c9ced8;   /* нейтральная полоса по умолчанию */
+        }
+        .card h3 {
+            margin: 0 0 .5rem;
+            font-size: 1.05rem;
+        }
+        .card p {
+            margin: 0;
+            color: #5b6472;
+            font-size: .95rem;
+        }
+
+        /* =========================================================
+           2) .priority-high — красная левая полоса
+           ========================================================= */
+        .priority-high {
+            border-left-color: #e53935;       /* красный */
+            background: #fef6f6;
+        }
+
+        /* =========================================================
+           3) .priority-medium — оранжевая левая полоса
+           ========================================================= */
+        .priority-medium {
+            border-left-color: #fb8c00;       /* оранжевый */
+            background: #fff8ef;
+        }
+
+        /* =========================================================
+           4) .priority-low — зелёная левая полоса
+           ========================================================= */
+        .priority-low {
+            border-left-color: #43a047;       /* зелёный */
+            background: #f3fbf4;
+        }
+
+        /* =========================================================
+           5) .featured — выделение: тень + чуть другой фон + масштаб
+           ========================================================= */
+        .featured {
+            box-shadow: 0 10px 24px rgba(229, 57, 53, 0.22);
+            transform: translateY(-2px);
+        }
+
+        /* Необязательный, но приятный бонус: бейдж «★ Featured» */
+        .featured h3::after {
+            content: " ★";
+            color: #e53935;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Мои задачи на неделю</h1>
+
+    <div class="cards">
+
+        <!-- 1. priority-high + featured (проверяем оба набора стилей) -->
+        <div class="card priority-high featured">
+            <h3>Сдать проект по вёрстке</h3>
+            <p>Завершить адаптивную страницу-визитку и проверить её на мобильных разрешениях.</p>
+        </div>
+
+        <!-- 2. priority-high -->
+        <div class="card priority-high">
+            <h3>Подготовиться к контрольной</h3>
+            <p>Повторить семантические теги, якорные ссылки и основы CSS-селекторов.</p>
+        </div>
+
+        <!-- 3. priority-medium -->
+        <div class="card priority-medium">
+            <h3>Разобрать тему Flexbox</h3>
+            <p>Пройти урок и собрать небольшой макет с карточками на flex-контейнере.</p>
+        </div>
+
+        <!-- 4. priority-medium -->
+        <div class="card priority-medium">
+            <h3>Созвон с наставником</h3>
+            <p>Обсудить прогресс по курсу и получить обратную связь по последнему проекту.</p>
+        </div>
+
+        <!-- 5. priority-low -->
+        <div class="card priority-low">
+            <h3>Почитать статьи на MDN</h3>
+            <p>Изучить раздел про Grid Layout — пригодится для следующего задания.</p>
+        </div>
+
+        <!-- 6. priority-low -->
+        <div class="card priority-low">
+            <h3>Навести порядок в заметках</h3>
+            <p>Разложить конспекты по темам и сохранить полезные ссылки в отдельный файл.</p>
+        </div>
+
+    </div>
+
+</body>
+</html>
